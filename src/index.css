@@ -138,7 +138,6 @@
   letter-spacing: -0.02em;
 }
 
-.wordmark span,
 .theme-toggle span {
   color: var(--terminal-accent);
   font-family: var(--font-terminal);

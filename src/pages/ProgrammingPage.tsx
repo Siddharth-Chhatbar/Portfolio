@@ -55,6 +55,11 @@ const emailUrl = "mailto:siddharth3901@gmail.com";
 export default function ProgrammingPage() {
   const [theme, setTheme] = useState(getInitialTheme);
   const dark = theme === "mocha";
+  const logoUrl = `${import.meta.env.BASE_URL}logo-${theme}.png`;
+
+  useEffect(() => {
+    document.querySelector("link[rel='icon']")?.setAttribute("href", logoUrl);
+  }, [logoUrl]);
 
   useEffect(() => {
     const sectionId = window.location.hash.slice(1);
@@ -82,7 +87,8 @@ export default function ProgrammingPage() {
       <header className="portfolio-header border-b border-terminal-border">
         <div className="site-width site-header">
           <a href="#main" className="wordmark">
-            <span aria-hidden="true">&gt;_</span> Siddharth Chhatbar
+            <img src={logoUrl} alt="" width={24} height={24} />
+            Siddharth Chhatbar
           </a>
           <nav aria-label="Main navigation">
             <a href="#work">Work</a>
