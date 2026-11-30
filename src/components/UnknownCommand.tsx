@@ -1,12 +1,8 @@
-const UnknownCommand = (command: string) => {
+export default function UnknownCommand({ command }: { command: string }) {
   return (
-    <div className="pb-2">
-      <div className="flex flex-row gap-4">
-        <div>portfolio@Siddharth-Chhatbar: ~/programming$</div>
-        <div>Command {command} does not exist</div>
-      </div>
+    <div className="space-y-2">
+      <div className="text-terminal-accent">$ {command}</div>
+      <p>Command not found. Type help to see available commands.</p>
     </div>
   );
-};
-
-export default UnknownCommand;
+}

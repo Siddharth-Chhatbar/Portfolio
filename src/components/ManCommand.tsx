@@ -1,19 +1,25 @@
-const ManCommand = () => {
+const commands = [
+  ["about", "Read my bio (also whoami)"],
+  ["git", "Browse projects and code links"],
+  ["resume", "Open the résumé PDF"],
+  ["contact", "Get my email address"],
+  ["link", "See my profiles"],
+  ["help", "List available commands"],
+  ["clear", "Clear the terminal"],
+] as const;
+
+export default function ManCommand() {
   return (
-    <div className="pb-2">
-      <div className="flex flex-row gap-4">
-        <div>portfolio@Siddharth-Chhatbar: ~/programming$</div>
-        <div>Commands:</div>
-      </div>
-      <div className="ml-4">about: About me</div>
-      <div className="ml-4">clear: Clear the screen</div>
-      <div className="ml-4">contact: Contact info</div>
-      <div className="ml-4">git: Get projects and descriptions</div>
-      <div className="ml-4">link: Links to various platforms</div>
-      <div className="ml-4">man: List commands</div>
-      <div className="ml-4">resume: Open resume PDF</div>
+    <div className="space-y-2">
+      <div className="text-terminal-accent">$ help</div>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+        {commands.map(([command, description]) => (
+          <div key={command} className="contents">
+            <dt className="font-bold">{command}</dt>
+            <dd>{description}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
-};
-
-export default ManCommand;
+}

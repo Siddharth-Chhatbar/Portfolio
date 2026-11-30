@@ -1,20 +1,14 @@
-const ResumeCommand = () => {
-  const handleOpenResume = () => {
-    window.open("/resume.pdf", "_blank");
-  };
-
+export default function ResumeCommand() {
   return (
-    <div className="pb-2">
-      <div className="flex flex-row gap-4">
-        <div>portfolio@Siddharth-Chhatbar: ~/programming$</div>
-        <div>
-          <button onClick={handleOpenResume} className="underline">
-            Click here to open my resume in a new tab.
-          </button>
-        </div>
-      </div>
+    <div className="space-y-2">
+      <div className="text-terminal-accent">$ resume</div>
+      <a
+        href={`${import.meta.env.BASE_URL}resume.pdf`}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Open my résumé (PDF, new tab)
+      </a>
     </div>
   );
-};
-
-export default ResumeCommand;
+}
