@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import PortfolioTerminal from "../components/PortfolioTerminal";
 
 const themeKey = "portfolio-theme";
 type Theme = "latte" | "mocha";
@@ -15,28 +14,28 @@ function getInitialTheme(): Theme {
 }
 
 const oracleWork = {
-  title: "Oracle data integration",
+  title: "Oracle-to-b→dash ETL pipeline",
   category: "Data engineering",
-  result: "20M+ rows",
+  result: "20M+ rows in the initial load",
   description:
-    "Built a VB.NET ETL pipeline that streamed Oracle data across 12+ datasets, delivered exports over SFTP, and reconciled row counts on daily runs with retries and failure alerts.",
+    "Built a configuration-driven VB.NET pipeline that exports data from 12+ Oracle datasets, packages split CSVs into ZIP files, and delivers them to b→dash over SFTP. Daily runs include retries, row-count reconciliation, and failure alerts.",
 };
 
 const work = [
   {
-    title: "E-commerce disclosure publishing",
+    title: "E-commerce disclosure publishing tool",
     category: "Workflow automation",
-    result: "30 min → 1 min",
+    result: "30 min → 1 min per update",
     steps: [
       "Upload a plain-text file",
       "Convert the text to HTML",
       "Publish to test or production",
     ],
     description:
-      "The previous publishing workflow took about 30 minutes. I built a tool that converts an uploaded plain-text file to HTML and lets staff publish it to test or production with a button.",
+      "Replaced a manual publishing process with a self-service tool. Staff upload a plain-text file, and the tool converts it to HTML for one-click publishing to test or production.",
   },
   {
-    title: "SQL Server data exports",
+    title: "SQL Server exports for Google Ads",
     category: "Data integration",
     result: "Daily CSV files",
     steps: [
@@ -45,7 +44,7 @@ const work = [
       "Agencies import the files into Google Ads",
     ],
     description:
-      "Built a daily C# workflow that turns SQL Server records into CSVs. The files are uploaded to Google Cloud Storage so agencies can import them into Google Ads.",
+      "Built a scheduled C# workflow that reads SQL Server records and generates daily CSVs. Agencies import the files into Google Ads from Google Cloud Storage.",
   },
 ];
 
@@ -87,7 +86,6 @@ export default function ProgrammingPage() {
           </a>
           <nav aria-label="Main navigation">
             <a href="#work">Work</a>
-            <a href="#terminal">Terminal</a>
             <a href="#contact">Contact</a>
           </nav>
           <button
@@ -114,7 +112,7 @@ export default function ProgrammingPage() {
               Chhatbar<span>.</span>
             </h1>
             <p className="hero-intro">
-              I build .NET data integrations and e-commerce tools that cut
+              I build .NET data pipelines and internal tools that automate
               manual work.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -181,10 +179,9 @@ export default function ProgrammingPage() {
               <details className="project-detail">
                 <summary>How daily exports worked</summary>
                 <p>
-                  I configured full and filtered exports across datasets and
-                  paginated the initial load. Daily runs used timestamps to find
-                  changes. After delivery, I reconciled row counts between
-                  Oracle and the destination.
+                  I paginated the initial export and used timestamps to pick up
+                  changed records on daily runs. After delivery, I reconciled
+                  row counts between Oracle and b→dash.
                 </p>
               </details>
             </div>
@@ -243,8 +240,9 @@ export default function ProgrammingPage() {
               <div>
                 <h4>Multiplayer Pong</h4>
                 <p>
-                  Used TCP sockets to synchronize game state, paddle movement,
-                  and scoring across clients.
+                  Built a networked Pong game that uses TCP sockets to
+                  synchronize game state, paddle movement, and scoring across
+                  clients.
                 </p>
                 <ul className="project-flow" aria-label="Multiplayer network">
                   <li>Client</li>
@@ -261,17 +259,6 @@ export default function ProgrammingPage() {
               </a>
             </article>
           </div>
-        </section>
-
-        <section
-          id="terminal"
-          className="site-section"
-          aria-labelledby="terminal-title"
-        >
-          <h2 id="terminal-title" className="section-title">
-            Terminal
-          </h2>
-          <PortfolioTerminal />
         </section>
 
         <section

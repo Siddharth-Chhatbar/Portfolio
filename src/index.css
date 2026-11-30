@@ -236,20 +236,17 @@
 }
 
 .profile-panel,
-.work-card,
-.terminal-panel {
+.work-card {
   background: var(--terminal-base);
   border: 1px solid var(--terminal-border);
   border-radius: 1rem;
 }
 
-.profile-panel,
-.terminal-panel {
+.profile-panel {
   overflow: hidden;
 }
 
-.panel-bar,
-.terminal-toolbar {
+.panel-bar {
   background: var(--terminal-mantle);
   border-bottom: 1px solid var(--terminal-border);
 }
@@ -488,100 +485,6 @@
   max-width: 65ch;
 }
 
-.terminal-toolbar,
-.terminal-form {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.terminal-toolbar {
-  flex-wrap: wrap;
-  justify-content: space-between;
-  padding: 0.55rem 0.9rem;
-}
-
-.terminal-shortcut {
-  padding: 0.35rem 0.65rem;
-  min-height: 2rem;
-  border-radius: 0.45rem;
-  font: 0.78rem var(--font-terminal);
-}
-
-.terminal-shortcut:not(:disabled) {
-  color: var(--terminal-accent);
-  cursor: pointer;
-}
-
-.terminal-shortcut:not(:disabled):hover {
-  background: var(--terminal-crust);
-}
-
-.terminal-shortcut:disabled {
-  color: var(--terminal-muted);
-}
-
-.terminal-output {
-  position: relative;
-  max-height: clamp(15rem, 50dvh, 28rem);
-  min-height: 5rem;
-  overflow: auto;
-  overflow-wrap: anywhere;
-  padding: 1rem;
-  font: 0.875rem / 1.55 var(--font-terminal);
-}
-
-.terminal-output > div + div {
-  margin-top: 0.9rem;
-  border-top: 1px solid var(--terminal-border);
-  padding-top: 0.9rem;
-}
-
-.terminal-output a {
-  color: var(--terminal-accent);
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
-}
-
-.terminal-form {
-  margin: 0.25rem 0.75rem 0.75rem;
-  padding-right: 0.45rem;
-  border: 1px solid var(--terminal-border);
-  border-radius: 0.7rem;
-  background: var(--terminal-mantle);
-}
-
-.terminal-form:focus-within {
-  border-color: var(--terminal-accent);
-  box-shadow: 0 0 0 1px var(--terminal-accent);
-}
-
-.terminal-entry {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex: 1;
-  align-self: stretch;
-  min-width: 0;
-  padding: 0.15rem 0 0.15rem 0.75rem;
-  cursor: text;
-}
-
-.terminal-form input {
-  flex: 1;
-  min-width: 0;
-  min-height: 2.55rem;
-  font: 1rem var(--font-terminal);
-}
-
-.portfolio .terminal-form input:focus {
-  outline: none;
-}
-
-.terminal-form input::placeholder {
-  color: var(--terminal-muted);
-}
-
 .contact-section,
 .site-footer {
   display: flex;
@@ -695,10 +598,6 @@
   .project-flow li:not(:last-child)::after {
     width: calc(0.5rem + 2px);
   }
-
-  .terminal-shortcut {
-    min-height: 2.5rem;
-  }
 }
 
 .project-detail {
@@ -709,8 +608,7 @@
   padding: 0.75rem 1rem;
 }
 
-.project-detail summary,
-.terminal-output summary {
+.project-detail summary {
   cursor: pointer;
   color: var(--terminal-accent);
 }

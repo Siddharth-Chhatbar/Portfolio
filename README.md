@@ -1,6 +1,6 @@
 # Siddharth Chhatbar’s portfolio
 
-A terminal-style portfolio built with React, TypeScript, Vite, and Tailwind CSS.
+A developer portfolio built with React, TypeScript, Vite, and Tailwind CSS.
 
 ## Development
 
@@ -14,5 +14,5 @@ pnpm dev
 Run `pnpm lint` to check the code and `pnpm build` to create the production site in `dist/`.
 Use `pnpm preview` to serve that build locally.
 
-The site links directly to work samples, contact details, and the résumé. In the terminal, enter `help` for available commands or `resume` to open the résumé PDF.
+The site links directly to work samples, contact details, and the résumé.
 The theme starts with the visitor’s system preference and remembers their choice of Catppuccin Latte or Mocha.
