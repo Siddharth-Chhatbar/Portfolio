@@ -5,12 +5,12 @@ import ProgrammingPage from "./pages/ProgrammingPage";
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
       <Routes>
         {/* <Route path="/" element={<HomePage />} /> */}
         <Route path="/" element={<ProgrammingPage />} />
         {/* <Route path="/photography" element={<PhotographyPage />} /> */}
       </Routes>
-    </BrowserRouter >
+    </BrowserRouter>
   );
 }
