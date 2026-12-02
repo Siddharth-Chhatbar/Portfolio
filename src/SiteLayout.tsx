@@ -116,18 +116,66 @@ export default function SiteLayout() {
               to="/portfolio"
               className="wordmark"
               id="portfolio-home"
+              aria-label="Siddharth Chhatbar, portfolio home"
               data-restore-focus
             >
               <img src={logoUrl} alt="" width={24} height={24} />
-              Siddharth Chhatbar
+              <span className="sr-only md:not-sr-only">Siddharth Chhatbar</span>
             </Link>
             <nav aria-label="Main navigation">
-              <a href="#work">Work</a>
-              <Link to="/photography" target="_blank" rel="noopener">
-                Photography <span aria-hidden="true">↗</span>
+              <a href="#work">
+                <svg
+                  className="site-nav-icon md:hidden"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width={22}
+                  height={22}
+                >
+                  <rect x="3" y="7" width="18" height="13" rx="2" />
+                  <path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 13h18m-9 0v2" />
+                </svg>
+                <span className="sr-only md:not-sr-only">Work</span>
+              </a>
+              <Link
+                to="/photography"
+                target="_blank"
+                rel="noopener"
+                className="relative"
+              >
+                <svg
+                  className="site-nav-icon md:hidden"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width={22}
+                  height={22}
+                >
+                  <path d="M5 7h3l1.5-2h5L16 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" />
+                  <circle cx="12" cy="13" r="3.25" />
+                </svg>
+                <span
+                  className="site-nav-external md:hidden"
+                  aria-hidden="true"
+                >
+                  ↗
+                </span>
+                <span className="sr-only md:not-sr-only">
+                  Photography <span aria-hidden="true">↗</span>
+                </span>
                 <span className="sr-only"> (opens in a new tab)</span>
               </Link>
-              <a href="#contact">Contact</a>
+              <a href="#contact">
+                <svg
+                  className="site-nav-icon md:hidden"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width={22}
+                  height={22}
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m4 7 8 6 8-6" />
+                </svg>
+                <span className="sr-only md:not-sr-only">Contact</span>
+              </a>
             </nav>
             <button
               type="button"
