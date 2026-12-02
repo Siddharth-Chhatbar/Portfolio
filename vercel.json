@@ -5,6 +5,7 @@
     { "source": "/", "destination": "/portfolio", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/portfolio", "destination": "/portfolio/index.html" }
+    { "source": "/portfolio", "destination": "/portfolio/index.html" },
+    { "source": "/photography", "destination": "/portfolio/index.html" }
   ]
 }

@@ -1,18 +1,3 @@
-import { useEffect, useState } from "react";
-
-const themeKey = "portfolio-theme";
-type Theme = "latte" | "mocha";
-
-function getInitialTheme(): Theme {
-  try {
-    const savedTheme = localStorage.getItem(themeKey);
-    if (savedTheme === "latte" || savedTheme === "mocha") return savedTheme;
-  } catch {
-    // Storage may be unavailable depending on browser settings.
-  }
-  return matchMedia("(prefers-color-scheme: dark)").matches ? "mocha" : "latte";
-}
-
 const oracleWork = {
   title: "Oracle-to-b→dash ETL pipeline",
   category: "Data engineering",
@@ -53,59 +38,8 @@ const githubUrl = "https://github.com/Siddharth-Chhatbar";
 const emailUrl = "mailto:siddharth3901@gmail.com";
 
 export default function ProgrammingPage() {
-  const [theme, setTheme] = useState(getInitialTheme);
-  const dark = theme === "mocha";
-  const logoUrl = `${import.meta.env.BASE_URL}logo-${theme}.png`;
-
-  useEffect(() => {
-    document.querySelector("link[rel='icon']")?.setAttribute("href", logoUrl);
-  }, [logoUrl]);
-
-  useEffect(() => {
-    const sectionId = window.location.hash.slice(1);
-    document.getElementById(sectionId)?.scrollIntoView();
-  }, []);
-
-  function toggleTheme() {
-    const nextTheme = dark ? "latte" : "mocha";
-    setTheme(nextTheme);
-    try {
-      localStorage.setItem(themeKey, nextTheme);
-    } catch {
-      // The theme still works for the current page.
-    }
-  }
-
   return (
-    <div
-      data-theme={theme}
-      className="portfolio min-h-dvh bg-terminal-crust text-terminal-text"
-    >
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <header className="portfolio-header border-b border-terminal-border">
-        <div className="site-width site-header">
-          <a href="#main" className="wordmark">
-            <img src={logoUrl} alt="" width={24} height={24} />
-            Siddharth Chhatbar
-          </a>
-          <nav aria-label="Main navigation">
-            <a href="#work">Work</a>
-            <a href="#contact">Contact</a>
-          </nav>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="theme-toggle"
-            aria-label={`Theme: ${dark ? "Mocha. Switch to Latte (light)" : "Latte. Switch to Mocha (dark)"}`}
-          >
-            <span aria-hidden="true">{dark ? "☾" : "☀"}</span>{" "}
-            {dark ? "Mocha" : "Latte"}
-          </button>
-        </div>
-      </header>
-
+    <>
       <main id="main" className="site-width" tabIndex={-1}>
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
@@ -163,6 +97,7 @@ export default function ProgrammingPage() {
 
         <section
           id="work"
+          tabIndex={-1}
           className="site-section"
           aria-labelledby="work-title"
         >
@@ -269,6 +204,7 @@ export default function ProgrammingPage() {
 
         <section
           id="contact"
+          tabIndex={-1}
           className="site-section contact-section"
           aria-labelledby="contact-title"
         >
@@ -311,6 +247,6 @@ export default function ProgrammingPage() {
           </span>
         </div>
       </footer>
-    </div>
+    </>
   );
 }

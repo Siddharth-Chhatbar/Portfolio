@@ -1,0 +1,226 @@
+.portfolio.portfolio--photography {
+  --header-offset: 0px;
+  --terminal-crust: #505050;
+  --terminal-base: #454545;
+  --terminal-mantle: #3e3e3e;
+  --terminal-border: #777;
+  --terminal-text: #fafafa;
+  --terminal-muted: #e0e0e0;
+  --terminal-accent: #fff;
+  color-scheme: dark;
+  background: var(--terminal-crust);
+}
+
+.photography-header {
+  border-bottom: 1px solid var(--terminal-border);
+  background: var(--terminal-base);
+}
+
+.photography-header-inner {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.photography {
+  padding-block: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.photography--empty {
+  max-width: 53rem;
+}
+
+.photography--empty .photography-intro::before {
+  display: block;
+  width: 2.75rem;
+  height: 2.1rem;
+  margin-bottom: 0.9rem;
+  border: 2px solid var(--terminal-accent);
+  border-radius: 0.5rem;
+  background: radial-gradient(
+    circle,
+    transparent 0.38rem,
+    var(--terminal-accent) 0.4rem 0.49rem,
+    transparent 0.51rem
+  );
+  content: "";
+}
+
+.photography-intro h1 {
+  font-size: clamp(2.55rem, 5.5vw, 4.5rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.photography-intro p {
+  margin-top: 0.75rem;
+  color: var(--terminal-muted);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.55;
+}
+
+.photography-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  border-radius: 0.25rem;
+  color: var(--terminal-accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.photography-return span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.photography-framing {
+  width: min(100%, 27rem);
+  margin-top: 1.15rem;
+  border: 1px solid
+    color-mix(in srgb, var(--terminal-muted) 50%, var(--terminal-base));
+  border-radius: 0.75rem;
+  background: var(--terminal-base);
+}
+
+.photography-framing summary {
+  min-height: 2.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.photography-framing summary:hover {
+  background: var(--terminal-mantle);
+}
+
+.photography-framing p {
+  padding: 0.6rem 0.85rem 0;
+  border-top: 1px solid var(--terminal-border);
+  color: var(--terminal-muted);
+  font-size: 0.875rem;
+}
+
+.photography-framing ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr) minmax(0, 1.25fr);
+  gap: clamp(0.5rem, 2vw, 1.4rem);
+  padding: 0.65rem 0.85rem 0.85rem;
+}
+
+.photography-framing li {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  color: var(--terminal-text);
+  font-size: 0.875rem;
+}
+
+.photo-format {
+  --photo-guide: color-mix(in srgb, var(--terminal-accent) 72%, transparent);
+  width: var(--photo-width);
+  max-width: 100%;
+  aspect-ratio: var(--photo-ratio);
+  border: 1.5px solid var(--terminal-accent);
+  border-radius: 0.25rem;
+  background:
+    linear-gradient(to right, var(--photo-guide) 1px, transparent 1px) 0 0 /
+    calc(100% / 3) 100%,
+    linear-gradient(to bottom, var(--photo-guide) 1px, transparent 1px) 0 0 /
+    100% calc(100% / 3),
+    var(--terminal-mantle);
+}
+
+.photo-format-label {
+  display: grid;
+  gap: 0.15rem;
+  text-align: center;
+}
+
+.photo-format-label > span {
+  color: var(--terminal-muted);
+  font-family: var(--font-terminal);
+}
+
+.photo-format--landscape {
+  --photo-ratio: 3 / 2;
+  --photo-width: 5.5rem;
+}
+
+.photo-format--portrait {
+  --photo-ratio: 2 / 3;
+  --photo-width: 3rem;
+}
+
+.photo-format--panorama {
+  --photo-ratio: 65 / 24;
+  --photo-width: 8rem;
+}
+
+.photo-gallery {
+  display: grid;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  margin-top: 1.75rem;
+}
+
+.photo-gallery-row {
+  display: grid;
+  grid-template-columns: var(--gallery-columns);
+  align-items: start;
+  gap: inherit;
+}
+
+.photo-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  background: var(--terminal-mantle);
+}
+
+@media (min-width: 50rem) {
+  .photography--empty {
+    display: grid;
+    justify-items: center;
+    padding-top: clamp(4rem, 18vh, 9rem);
+  }
+
+  .photography--empty .photography-intro {
+    text-align: center;
+  }
+
+  .photography--empty .photography-intro::before {
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 38rem) {
+  .photo-gallery-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 25rem) {
+  .photo-format--landscape {
+    --photo-width: 4.5rem;
+  }
+
+  .photo-format--portrait {
+    --photo-width: 2.6rem;
+  }
+
+  .photo-format--panorama {
+    --photo-width: 5.8rem;
+  }
+}
