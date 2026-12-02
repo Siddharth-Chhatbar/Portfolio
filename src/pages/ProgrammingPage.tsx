@@ -49,7 +49,7 @@ export default function ProgrammingPage() {
             <h1 id="hero-title">
               Siddharth
               <br />
-              Chhatbar<span>.</span>
+              Chhatbar<span className="text-terminal-accent">.</span>
             </h1>
             <p className="hero-intro">
               I build .NET data pipelines and internal tools that automate

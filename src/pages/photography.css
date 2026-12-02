@@ -75,7 +75,7 @@
   font-weight: 600;
 }
 
-.photography-return span:last-child {
+.photography-return-label {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }

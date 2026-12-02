@@ -1,7 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
-import SiteLayout from "./SiteLayout";
 import PhotographyPage from "./pages/PhotographyPage";
 import ProgrammingPage from "./pages/ProgrammingPage";
+import SiteLayout from "./SiteLayout";
 
 export default function App() {
   return (

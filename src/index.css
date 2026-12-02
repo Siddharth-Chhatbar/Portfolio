@@ -78,6 +78,7 @@
   transform: translateY(-120%);
   padding: 0.65rem 1rem;
   border-radius: 0.5rem;
+  cursor: pointer;
   background: var(--terminal-base);
   color: var(--terminal-text);
 }
@@ -117,7 +118,7 @@
   gap: 0.45rem;
 }
 
-.site-header nav a,
+.site-header :where(nav) a,
 .theme-toggle,
 .wordmark {
   display: inline-flex;
@@ -126,25 +127,18 @@
   border-radius: 0.5rem;
 }
 
-.site-header nav a,
+.site-header :where(nav) a,
 .theme-toggle {
   padding: 0.35rem 0.75rem;
   font-size: 0.875rem;
 }
 
-.site-header nav a,
+.site-header :where(nav) a,
 .site-footer,
 .hero-intro,
 .work-description,
 .project-row p {
   color: var(--terminal-muted);
-}
-
-.site-header nav a:hover,
-.theme-toggle:hover,
-.action-secondary:hover {
-  background: var(--terminal-mantle);
-  color: var(--terminal-text);
 }
 
 .wordmark {
@@ -195,11 +189,6 @@
   font-weight: 750;
   line-height: 0.94;
   letter-spacing: -0.06em;
-}
-
-.hero h1 span,
-.work-result {
-  color: var(--terminal-accent);
 }
 
 .hero-intro {
@@ -326,6 +315,13 @@
   text-underline-offset: 0.2em;
 }
 
+.site-header :where(nav) a:hover,
+.theme-toggle:hover,
+.action-secondary:hover {
+  background: var(--terminal-mantle);
+  color: var(--terminal-text);
+}
+
 .work-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -439,6 +435,7 @@
   margin-block: 0.65rem 0.55rem;
   padding: 0.2rem 0.5rem;
   border-radius: 0.35rem;
+  color: var(--terminal-accent);
   background: color-mix(
     in srgb,
     var(--terminal-accent) 7%,

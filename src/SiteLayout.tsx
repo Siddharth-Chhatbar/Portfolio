@@ -51,7 +51,7 @@ export default function SiteLayout() {
     if (changedEntry || navigationType !== "POP") {
       target?.focus({ preventScroll: true });
     }
-  }, [pathname, hash, key, photography, navigationType]);
+  }, [hash, key, photography, navigationType]);
 
   function rememberNavigationLink(event: MouseEvent<HTMLDivElement>) {
     if (!(event.target instanceof Element)) return;
@@ -75,19 +75,18 @@ export default function SiteLayout() {
       data-theme={photography ? undefined : theme}
       className={photography ? "portfolio portfolio--photography" : "portfolio"}
     >
-      <a
-        href="#main"
+      <button
+        type="button"
         className="skip-link"
-        onClick={(event) => {
+        onClick={() => {
           const main = document.getElementById("main");
           if (!main) return;
-          event.preventDefault();
           main.focus({ preventScroll: true });
           main.scrollIntoView();
         }}
       >
         Skip to content
-      </a>
+      </button>
       {photography ? (
         <header className="photography-header">
           <div className="site-width photography-header-inner">
@@ -99,7 +98,9 @@ export default function SiteLayout() {
               data-restore-focus
             >
               <span aria-hidden="true">←</span>
-              <span>Back to portfolio</span>
+              <span className="photography-return-label">
+                Back to portfolio
+              </span>
             </Link>
           </div>
         </header>

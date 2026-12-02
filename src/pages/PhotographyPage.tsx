@@ -1,5 +1,5 @@
+import type { CSSProperties } from "react";
 import { useLocation } from "react-router";
-import { type CSSProperties } from "react";
 import { galleryRows } from "./galleryPhotos";
 import "./photography.css";
 
