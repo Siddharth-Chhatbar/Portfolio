@@ -1,5 +1,7 @@
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation, useNavigationType } from "react-router";
+import moonIcon from "./assets/theme-moon.svg?url";
+import sunIcon from "./assets/theme-sun.svg?url";
 
 const themeKey = "portfolio-theme";
 type Theme = "latte" | "mocha";
@@ -23,6 +25,9 @@ export default function SiteLayout() {
   const photography = pathname.replace(/\/$/, "") === "/photography";
   const dark = theme === "mocha";
   const logoUrl = `${import.meta.env.BASE_URL}logo-${theme}.png`;
+  const themeAction = dark
+    ? "Use light theme (Latte)"
+    : "Use dark theme (Mocha)";
 
   useEffect(() => {
     document.querySelector("link[rel='icon']")?.setAttribute("href", logoUrl);
@@ -116,17 +121,6 @@ export default function SiteLayout() {
               <img src={logoUrl} alt="" width={24} height={24} />
               Siddharth Chhatbar
             </Link>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="theme-toggle"
-              aria-label={
-                dark ? "Use light theme (Latte)" : "Use dark theme (Mocha)"
-              }
-            >
-              <span aria-hidden="true">{dark ? "☀" : "☾"}</span>{" "}
-              {dark ? "Use light" : "Use dark"}
-            </button>
             <nav aria-label="Main navigation">
               <a href="#work">Work</a>
               <Link to="/photography" target="_blank" rel="noopener">
@@ -135,6 +129,20 @@ export default function SiteLayout() {
               </Link>
               <a href="#contact">Contact</a>
             </nav>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="theme-toggle"
+              aria-label={themeAction}
+              title={themeAction}
+            >
+              <img
+                src={dark ? sunIcon : moonIcon}
+                alt=""
+                width={24}
+                height={24}
+              />
+            </button>
           </div>
         </header>
       )}
