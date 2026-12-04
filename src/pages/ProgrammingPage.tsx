@@ -3,7 +3,7 @@ const oracleWork = {
   category: "Data engineering",
   result: "20M+ rows in the initial load",
   description:
-    "Built a configuration-driven VB.NET pipeline that exports data from 12+ Oracle datasets, packages split CSVs into ZIP files, and delivers them to b→dash over SFTP. Daily runs include retries, row-count reconciliation, and failure alerts.",
+    "Built and launched a configuration-driven VB.NET pipeline that exports data from 12+ Oracle datasets, packages split CSVs into ZIP files, and delivers them to b→dash over SFTP. Daily runs include retries, row-count reconciliation, and failure alerts.",
 };
 
 const work = [
@@ -106,7 +106,7 @@ export default function ProgrammingPage() {
               Selected work
             </h2>
             <a href="#public-work">
-              Multiplayer Pong <span aria-hidden="true">↓</span>
+              Public projects <span aria-hidden="true">↓</span>
             </a>
           </div>
           <article className="work-card featured-work">
@@ -118,11 +118,17 @@ export default function ProgrammingPage() {
               <p className="work-result">{oracleWork.result}</p>
               <p className="work-description">{oracleWork.description}</p>
               <details className="project-detail">
-                <summary>How daily exports worked</summary>
+                <summary>Daily exports and rollout</summary>
                 <p>
                   I paginated the initial export and used timestamps to pick up
                   changed records on daily runs. After delivery, I reconciled
                   row counts between Oracle and b→dash.
+                </p>
+                <p>
+                  During rollout, new Oracle datasets included values with 50
+                  decimal places that the pipeline’s VB.NET types could not
+                  represent. I worked with a systems engineer to sanitize the
+                  data at ingestion, and daily exports have run smoothly since.
                 </p>
               </details>
             </div>
@@ -176,7 +182,30 @@ export default function ProgrammingPage() {
             ))}
           </div>
           <div id="public-work" className="public-projects">
-            <h3 className="public-projects-title">Public project</h3>
+            <h3 className="public-projects-title">Public projects</h3>
+            <article className="project-row">
+              <div>
+                <h4>File Explorer for macOS</h4>
+                <p>
+                  I used Codex to build a one-day MVP of a native Finder
+                  alternative for people used to Windows Explorer. It has
+                  tabs, breadcrumb navigation, and Quick Look previews.
+                </p>
+                <p>
+                  I reviewed performance logs, screenshots, and recordings to
+                  reproduce UI issues and verify fixes. Daily use surfaced
+                  drag-selection issues, and I shared a DMG with friends for
+                  feedback.
+                </p>
+              </div>
+              <a
+                className="action action-secondary"
+                href="https://github.com/Siddharth-Chhatbar/FileExplorer-MacOS"
+              >
+                View repository <span aria-hidden="true">↗</span>
+                <span className="sr-only"> for File Explorer for macOS</span>
+              </a>
+            </article>
             <article className="project-row">
               <div>
                 <h4>Multiplayer Pong</h4>
