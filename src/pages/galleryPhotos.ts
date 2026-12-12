@@ -135,7 +135,10 @@ const curatedRows: readonly (readonly CuratedPhoto[])[] = [
 const base = import.meta.env.BASE_URL;
 const optimizedBase = `${base}photography/`;
 
-type GalleryPhoto = {
+export type GalleryPhoto = {
+  id: string;
+  full: string;
+  details: string[];
   src: string;
   srcSet?: string;
   width: number;
@@ -145,9 +148,13 @@ type GalleryPhoto = {
 
 const addedRows: GalleryPhoto[][] = [];
 let pending: GalleryPhoto[] = [];
-for (const { file, width, height } of droppedPhotos) {
+for (const { file, width, height, details } of droppedPhotos) {
+  const src = `${base}photos/${encodeURIComponent(file)}`;
   const photo = {
-    src: `${base}photos/${encodeURIComponent(file)}`,
+    id: file,
+    src,
+    full: src,
+    details,
     width,
     height,
     alt:
@@ -173,6 +180,9 @@ if (pending.length) addedRows.push(pending);
 export const galleryRows: readonly (readonly GalleryPhoto[])[] = [
   ...curatedRows.map((row) =>
     row.map(({ id, height, alt }) => ({
+      id,
+      details: [],
+      full: `${optimizedBase}${id}-1920.webp`,
       src: `${optimizedBase}${id}-960.webp`,
       srcSet: `${optimizedBase}${id}-960.webp 960w, ${optimizedBase}${id}-1920.webp 1920w`,
       width: 1920,
@@ -182,3 +192,9 @@ export const galleryRows: readonly (readonly GalleryPhoto[])[] = [
   ),
   ...addedRows,
 ];
+
+export const galleryPhotos = galleryRows.flat();
+
+export function photoSearch(id: string) {
+  return "?" + new URLSearchParams({ photo: id });
+}

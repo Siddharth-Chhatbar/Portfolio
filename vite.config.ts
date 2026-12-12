@@ -11,6 +11,16 @@ export default defineConfig(({ command, isPreview }) => ({
     tailwindcss(),
     photoCatalog(),
     {
+      name: "preload-inter",
+      apply: "build",
+      transformIndexHtml: {
+        order: "pre",
+        handler(html) {
+          return html.replace("</head>", '  <link rel="preload" href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n  </head>');
+        },
+      },
+    },
+    {
       name: "social-image-origin",
       transformIndexHtml(html) {
         const host = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;

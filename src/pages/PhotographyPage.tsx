@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
-import { useLocation } from "react-router";
-import { galleryRows } from "./galleryPhotos";
+import { Link, useLocation } from "react-router";
+import PhotoViewer from "./PhotoViewer";
+import { galleryPhotos, galleryRows, photoSearch } from "./galleryPhotos";
 import "./photography.css";
 
 const formats = {
@@ -12,7 +13,9 @@ const formats = {
 const expandedEntries = new Set<string>();
 
 export default function PhotographyPage() {
-  const { key } = useLocation();
+  const { key, search } = useLocation();
+  const selected = new URLSearchParams(search).get("photo");
+  const index = galleryPhotos.findIndex((photo) => photo.id === selected);
   const hasPhotos = galleryRows.length > 0;
 
   return (
@@ -23,7 +26,11 @@ export default function PhotographyPage() {
     >
       <header className="photography-intro">
         <h1>Photography</h1>
-        {!hasPhotos && <p>No photos have been published yet.</p>}
+        <p>
+          {hasPhotos
+            ? "Scenes from my walks through Japan’s shopping streets, hillside lanes and harbors."
+            : "No photos have been published yet."}
+        </p>
       </header>
 
       {hasPhotos ? (
@@ -38,25 +45,33 @@ export default function PhotographyPage() {
             return (
               <div
                 className="photo-gallery-row"
+                data-chapter={row[0].id === "dscf1131" ? "coast" : undefined}
                 key={row[0].src}
                 style={{ "--gallery-columns": columns } as CSSProperties}
               >
-                {row.map(({ src, srcSet, alt, width, height }, index) => {
+                {row.map(({ id, src, srcSet, alt, width, height }, index) => {
                   const share = proportions[index] / total;
-                  const sizes = `(max-width: 38rem) calc(100vw - 2rem), (max-width: 72.5rem) ${Math.round(share * 100)}vw, ${Math.round(share * 1120)}px`;
+                  const sizes = `(max-width: 38rem) calc(100vw - 2rem), (max-width: 87.5rem) ${Math.round(share * 100)}vw, ${Math.round(share * 1360)}px`;
                   return (
-                    <img
-                      key={src}
-                      src={src}
-                      srcSet={srcSet}
-                      sizes={srcSet ? sizes : undefined}
-                      alt={alt}
-                      width={width}
-                      height={height}
-                      loading={rowIndex === 0 ? "eager" : "lazy"}
-                      fetchPriority={rowIndex === 0 ? "high" : undefined}
-                      decoding="async"
-                    />
+                    <Link
+                      key={id}
+                      id={`photo-${id}`}
+                      to={photoSearch(id)}
+                      state={{ fromGallery: true }}
+                      aria-haspopup="dialog"
+                    >
+                      <img
+                        src={src}
+                        srcSet={srcSet}
+                        sizes={srcSet ? sizes : undefined}
+                        alt={alt}
+                        width={width}
+                        height={height}
+                        loading={rowIndex === 0 ? "eager" : "lazy"}
+                        fetchPriority={rowIndex === 0 ? "high" : "auto"}
+                        decoding="async"
+                      />
+                    </Link>
                   );
                 })}
               </div>
@@ -93,6 +108,14 @@ export default function PhotographyPage() {
           </ul>
         </details>
       )}
+      {index >= 0 && <PhotoViewer index={index} />}
+      <footer className="photography-footer">
+        <span>© {new Date().getFullYear()} Siddharth Chhatbar</span>
+        <a href="#main">Back to top</a>
+        <Link to="/portfolio" id="gallery-return" data-restore-focus>
+          Back to portfolio
+        </Link>
+      </footer>
     </main>
   );
 }

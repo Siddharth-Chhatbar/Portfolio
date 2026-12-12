@@ -26,6 +26,11 @@
   font-weight: 650;
 }
 
+.photography-header-inner,
+.photography {
+  width: min(100% - clamp(2rem, 5vw, 5rem), 85rem);
+}
+
 .photography {
   padding-block: clamp(1.75rem, 4vw, 3.5rem);
 }
@@ -51,14 +56,16 @@
 }
 
 .photography-intro h1 {
-  font-size: clamp(2.55rem, 5.5vw, 4.5rem);
-  font-weight: 750;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 650;
   line-height: 1;
   letter-spacing: -0.045em;
 }
 
 .photography-intro p {
   margin-top: 0.75rem;
+  max-width: 72ch;
+  text-wrap: pretty;
   color: var(--terminal-muted);
   font-size: clamp(1rem, 2vw, 1.15rem);
   line-height: 1.55;
@@ -185,7 +192,6 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 0.5rem;
   background: var(--terminal-mantle);
 }
 
@@ -223,4 +229,86 @@
   .photo-format--panorama {
     --photo-width: 5.8rem;
   }
+}
+
+.photo-gallery-row[data-chapter="coast"] {
+  margin-top: clamp(1.5rem, 5vw, 5rem);
+}
+
+.photo-gallery-row a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.photography-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: clamp(2rem, 5vw, 4rem);
+  font-size: 0.9rem;
+  color: var(--terminal-muted);
+}
+
+.photography-footer span {
+  margin-right: auto;
+}
+
+.photography-footer a {
+  padding-block: 0.8rem;
+  color: var(--terminal-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 34rem) {
+  .photography-footer span { width: 100%; }
+  .photography-header-inner { font-size: 0.8rem; }
+  .photography-return { font-size: inherit; }
+}
+
+html:has(.photo-viewer) {
+  overflow: hidden;
+}
+
+.pswp.photo-viewer {
+  --pswp-bg: #292929;
+  --pswp-placeholder-bg: #333;
+  font-family: "Inter", system-ui, sans-serif;
+  color: white;
+}
+
+.photo-viewer .pswp__button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -4px;
+}
+
+.photo-viewer .pswp__top-bar {
+  background: linear-gradient(rgb(0 0 0 / 42%), transparent);
+}
+
+.photo-viewer:not(.pswp--ui-visible) .pswp__top-bar > * {
+  pointer-events: none;
+}
+
+.photo-info {
+  position: absolute;
+  z-index: 15;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(90vw, 60ch);
+  padding: 0.85rem 1.2rem;
+  background: rgb(22 22 22 / 88%);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-viewer .pswp__hide-on-close { transition: none; }
 }

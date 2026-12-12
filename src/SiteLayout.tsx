@@ -24,6 +24,7 @@ export default function SiteLayout() {
   const navigationType = useNavigationType();
   const photography = pathname.replace(/\/$/, "") === "/photography";
   const [section, setSection] = useState("");
+  const wasPhotography = useRef(false);
   const dark = theme === "mocha";
   const logoUrl = `${import.meta.env.BASE_URL}logo-${theme}.png`;
   const themeAction = dark
@@ -37,6 +38,10 @@ export default function SiteLayout() {
   useEffect(() => {
     const changedEntry = lastLocationKey.current !== key;
     lastLocationKey.current = key;
+    // Photo changes share a page. Keep its scroll position and viewer focus.
+    const withinGallery = photography && wasPhotography.current;
+    wasPhotography.current = photography;
+    if (withinGallery) return;
     document.title = photography
       ? "Photography · Siddharth Chhatbar"
       : "Siddharth Chhatbar | Backend .NET Developer";

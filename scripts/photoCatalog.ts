@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import exifr from "exifr";
 import { imageMeta } from "image-meta";
 import type { Plugin } from "vite";
 
@@ -10,6 +11,35 @@ const filenameOrder = new Intl.Collator("en", {
   numeric: true,
   sensitivity: "base",
 });
+
+async function photoDetails(data: Buffer): Promise<string[]> {
+  // Only include the camera and exposure fields intended for public display.
+  const tags = await exifr.parse(data, {
+    gps: false,
+    reviveValues: false,
+    pick: ["Model", "LensModel", "DateTimeOriginal", "FocalLength", "FNumber", "ExposureTime", "ISO"],
+  }).catch(() => undefined);
+  if (!tags) return [];
+
+  const details: string[] = [];
+  const date = /^(\d{4}):(\d{2})/.exec(tags.DateTimeOriginal);
+  if (date) {
+    details.push(new Date(Number(date[1]), Number(date[2]) - 1).toLocaleDateString("en", {
+      month: "long", year: "numeric",
+    }));
+  }
+  for (const name of [tags.Model, tags.LensModel]) {
+    if (typeof name === "string" && name.trim()) details.push(name.trim());
+  }
+  const exposure = [];
+  if (tags.FocalLength) exposure.push(`${tags.FocalLength} mm`);
+  if (tags.FNumber) exposure.push(`f/${tags.FNumber}`);
+  const seconds = tags.ExposureTime;
+  if (seconds > 0) exposure.push(seconds < 1 ? `1/${Math.round(1 / seconds)} s` : `${seconds} s`);
+  if (tags.ISO) exposure.push(`ISO ${tags.ISO}`);
+  if (exposure.length) details.push(exposure.join("   "));
+  return details;
+}
 
 export default function photoCatalog(): Plugin {
   let directory: string;
@@ -38,14 +68,14 @@ export default function photoCatalog(): Plugin {
       const photos = [];
       for (const file of files) {
         try {
-          const { width, height, orientation } = imageMeta(
-            await readFile(join(directory, file)),
-          );
+          const bytes = await readFile(join(directory, file));
+          const { width, height, orientation } = imageMeta(bytes);
           if (!width || !height) throw new Error("Missing dimensions");
           const rotated =
             orientation !== undefined && orientation >= 5 && orientation <= 8;
           photos.push({
             file,
+            details: await photoDetails(bytes),
             width: rotated ? height : width,
             height: rotated ? width : height,
           });
