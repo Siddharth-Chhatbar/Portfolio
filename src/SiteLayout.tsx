@@ -23,6 +23,7 @@ export default function SiteLayout() {
   const lastLocationKey = useRef(key);
   const navigationType = useNavigationType();
   const photography = pathname.replace(/\/$/, "") === "/photography";
+  const [section, setSection] = useState("");
   const dark = theme === "mocha";
   const logoUrl = `${import.meta.env.BASE_URL}logo-${theme}.png`;
   const themeAction = dark
@@ -38,7 +39,7 @@ export default function SiteLayout() {
     lastLocationKey.current = key;
     document.title = photography
       ? "Photography · Siddharth Chhatbar"
-      : "Siddharth Chhatbar";
+      : "Siddharth Chhatbar | Backend .NET Developer";
     const previousLinkId = linkHistory.current.get(key);
     const previousLink =
       previousLinkId && document.getElementById(previousLinkId);
@@ -57,6 +58,34 @@ export default function SiteLayout() {
       target?.focus({ preventScroll: true });
     }
   }, [hash, key, photography, navigationType]);
+
+  useEffect(() => {
+    if (photography) return;
+    const work = document.getElementById("work");
+    const contact = document.getElementById("contact");
+    const header = document.querySelector(".portfolio-header");
+    if (!work || !contact || !header) return;
+
+    const updateSection = () => {
+      const marker = header.clientHeight + 32;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      if (atEnd || contact.getBoundingClientRect().top <= marker) setSection("contact");
+      else if (work.getBoundingClientRect().top <= marker) setSection("work");
+      else setSection("");
+    };
+
+    updateSection();
+    const observer = new ResizeObserver(updateSection);
+    observer.observe(work);
+    observer.observe(document.body);
+    window.addEventListener("scroll", updateSection, { passive: true });
+    window.addEventListener("resize", updateSection);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateSection);
+      window.removeEventListener("resize", updateSection);
+    };
+  }, [photography]);
 
   function rememberNavigationLink(event: MouseEvent<HTMLDivElement>) {
     if (!(event.target instanceof Element)) return;
@@ -123,7 +152,7 @@ export default function SiteLayout() {
               <span className="sr-only md:not-sr-only">Siddharth Chhatbar</span>
             </Link>
             <nav aria-label="Main navigation">
-              <a href="#work">
+              <a href="#work" aria-current={section === "work" ? "location" : undefined}>
                 <svg
                   className="site-nav-icon md:hidden"
                   aria-hidden="true"
@@ -163,7 +192,7 @@ export default function SiteLayout() {
                 </span>
                 <span className="sr-only"> (opens in a new tab)</span>
               </Link>
-              <a href="#contact">
+              <a href="#contact" aria-current={section === "contact" ? "location" : undefined}>
                 <svg
                   className="site-nav-icon md:hidden"
                   aria-hidden="true"

@@ -1,9 +1,12 @@
+import ContactEmail from "../ContactEmail";
+import explorerScreenshot from "../assets/file-explorer.png";
+
 const oracleWork = {
-  title: "Oracle-to-b→dash ETL pipeline",
+  title: "Oracle to b→dash ETL pipeline",
   category: "Data engineering",
   result: "20M+ rows in the initial load",
   description:
-    "Built and launched a configuration-driven VB.NET pipeline that exports data from 12+ Oracle datasets, packages split CSVs into ZIP files, and delivers them to b→dash over SFTP. Daily runs include retries, row-count reconciliation, and failure alerts.",
+    "I built a configurable VB.NET pipeline that syncs Oracle data with b→dash. After the initial load, daily runs export only new and changed records.",
 };
 
 const work = [
@@ -11,31 +14,20 @@ const work = [
     title: "E-commerce disclosure publishing tool",
     category: "Workflow automation",
     result: "30 min → 1 min per update",
-    steps: [
-      "Upload a plain-text file",
-      "Convert the text to HTML",
-      "Publish to test or production",
-    ],
     description:
-      "Replaced a manual publishing process with a self-service tool. Staff upload a plain-text file, and the tool converts it to HTML for one-click publishing to test or production.",
+      "Staff can now upload plain text and publish disclosures to test or production with one click. The tool handles the HTML conversion.",
   },
   {
     title: "SQL Server exports for Google Ads",
     category: "Data integration",
-    result: "Daily CSV files",
-    steps: [
-      "Export SQL Server records to CSV in C#",
-      "Store the CSVs in Google Cloud Storage",
-      "Agencies import the files into Google Ads",
-    ],
+    result: "Daily offline conversion exports",
     description:
-      "Built a scheduled C# workflow that reads SQL Server records and generates daily CSVs. Agencies import the files into Google Ads from Google Cloud Storage.",
+      "I built a scheduled C# job that turns SQL Server records into CSV files. Agencies pick them up from Google Cloud Storage for import into Google Ads.",
   },
 ];
 
 const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
 const githubUrl = "https://github.com/Siddharth-Chhatbar";
-const emailUrl = "mailto:siddharth3901@gmail.com";
 
 export default function ProgrammingPage() {
   return (
@@ -52,8 +44,8 @@ export default function ProgrammingPage() {
               Chhatbar<span className="text-terminal-accent">.</span>
             </h1>
             <p className="hero-intro">
-              I build .NET data pipelines and internal tools that automate
-              manual work.
+              I build backend systems that move millions of records and turn
+              repetitive tasks into one-click workflows.
             </p>
             <div className="flex flex-wrap gap-3">
               <a
@@ -118,17 +110,17 @@ export default function ProgrammingPage() {
               <p className="work-result">{oracleWork.result}</p>
               <p className="work-description">{oracleWork.description}</p>
               <details className="project-detail">
-                <summary>Daily exports and rollout</summary>
+                <summary>How I handled 50 decimal places in Oracle</summary>
                 <p>
-                  I paginated the initial export and used timestamps to pick up
-                  changed records on daily runs. After delivery, I reconciled
-                  row counts between Oracle and b→dash.
+                  During rollout, a new dataset contained values with 50 decimal
+                  places, beyond what the pipeline’s VB.NET types could represent.
+                  I worked with a systems engineer to sanitize those values at
+                  ingestion.
                 </p>
                 <p>
-                  During rollout, new Oracle datasets included values with 50
-                  decimal places that the pipeline’s VB.NET types could not
-                  represent. I worked with a systems engineer to sanitize the
-                  data at ingestion, and daily exports have run smoothly since.
+                  I paginated the initial export and used timestamps for daily
+                  updates. The pipeline retries failed transfers and reconciles
+                  row counts after delivery.
                 </p>
               </details>
             </div>
@@ -167,43 +159,47 @@ export default function ProgrammingPage() {
             </figure>
           </article>
           <div className="work-grid">
-            {work.map(({ title, category, result, description, steps }) => (
+            {work.map(({ title, category, result, description }) => (
               <article key={title} className="work-card">
                 <p className="mono-label text-terminal-muted">{category}</p>
                 <h3>{title}</h3>
                 <p className="work-result">{result}</p>
                 <p className="work-description">{description}</p>
-                <ol className="work-steps" aria-label={`${title} workflow`}>
-                  {steps.map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
-                </ol>
               </article>
             ))}
           </div>
           <div id="public-work" className="public-projects">
             <h3 className="public-projects-title">Public projects</h3>
-            <article className="project-row">
+            <article className="project-row explorer-project">
               <div>
                 <h4>File Explorer for macOS</h4>
                 <p>
-                  I used Codex to build a one-day MVP of a native Finder
-                  alternative for people used to Windows Explorer. It has
-                  tabs, breadcrumb navigation, and Quick Look previews.
+                  A native macOS file manager for people used to Windows Explorer.
+                  Open folders in tabs, jump between directories using breadcrumbs,
+                  and preview files with Quick Look.
                 </p>
                 <p>
-                  I reviewed performance logs, screenshots, and recordings to
-                  reproduce UI issues and verify fixes. Daily use surfaced
-                  drag-selection issues, and I shared a DMG with friends for
-                  feedback.
+                  I built the first version in a day with Codex. Daily use
+                  exposed issues with drag selection, and I used screen
+                  recordings and performance logs to verify UI fixes.
                 </p>
+                <a
+                  className="action action-secondary"
+                  href="https://github.com/Siddharth-Chhatbar/FileExplorer-MacOS"
+                >
+                  View repository <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> for File Explorer for macOS</span>
+                </a>
               </div>
-              <a
-                className="action action-secondary"
-                href="https://github.com/Siddharth-Chhatbar/FileExplorer-MacOS"
-              >
-                View repository <span aria-hidden="true">↗</span>
-                <span className="sr-only"> for File Explorer for macOS</span>
+              <a href={explorerScreenshot} target="_blank" rel="noopener">
+                <img
+                  src={explorerScreenshot}
+                  alt="File Explorer showing a sample project folder in Details view"
+                  width="2316"
+                  height="1300"
+                  loading="lazy"
+                />
+                <span className="sr-only">Open full screenshot in a new tab</span>
               </a>
             </article>
             <article className="project-row">
@@ -241,9 +237,7 @@ export default function ProgrammingPage() {
             <h2 id="contact-title" className="section-title">
               Get in touch
             </h2>
-            <a className="contact-email" href={emailUrl}>
-              siddharth3901@gmail.com
-            </a>
+            <ContactEmail />
           </div>
           <div className="flex flex-wrap gap-3">
             <a
