@@ -26,11 +26,7 @@ export default function PhotographyPage() {
     >
       <header className="photography-intro">
         <h1>Photography</h1>
-        <p>
-          {hasPhotos
-            ? "Scenes from my walks through Japan’s shopping streets, hillside lanes and harbors."
-            : "No photos have been published yet."}
-        </p>
+        {!hasPhotos && <p>No photos have been published yet.</p>}
       </header>
 
       {hasPhotos ? (
