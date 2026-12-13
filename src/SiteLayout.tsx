@@ -4,7 +4,7 @@ import moonIcon from "./assets/theme-moon.svg?url";
 import sunIcon from "./assets/theme-sun.svg?url";
 
 const themeKey = "portfolio-theme";
-type Theme = "latte" | "mocha";
+export type Theme = "latte" | "mocha";
 
 function getInitialTheme(): Theme {
   try {
@@ -228,7 +228,7 @@ export default function SiteLayout() {
           </div>
         </header>
       )}
-      <Outlet />
+      <Outlet context={theme} />
     </div>
   );
 }

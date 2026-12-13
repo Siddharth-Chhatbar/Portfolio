@@ -1,5 +1,8 @@
+import { useOutletContext } from "react-router";
 import ContactEmail from "../ContactEmail";
-import explorerScreenshot from "../assets/file-explorer.png";
+import explorerDark from "../assets/file-explorer-dark.png";
+import explorerLight from "../assets/file-explorer-light.png";
+import type { Theme } from "../SiteLayout";
 
 const oracleWork = {
   title: "Oracle to b→dash ETL pipeline",
@@ -30,6 +33,9 @@ const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
 const githubUrl = "https://github.com/Siddharth-Chhatbar";
 
 export default function ProgrammingPage() {
+  const theme = useOutletContext<Theme>();
+  const explorerScreenshot = theme === "mocha" ? explorerDark : explorerLight;
+
   return (
     <>
       <main id="main" className="site-width" tabIndex={-1}>
@@ -195,8 +201,8 @@ export default function ProgrammingPage() {
                 <img
                   src={explorerScreenshot}
                   alt="File Explorer showing a sample project folder in Details view"
-                  width="2316"
-                  height="1300"
+                  width="1920"
+                  height="1160"
                   loading="lazy"
                 />
                 <span className="sr-only">Open full screenshot in a new tab</span>
